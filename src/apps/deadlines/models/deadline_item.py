@@ -49,6 +49,8 @@ class DeadlineItem(Indexable, AbstractBaseModel):
     )
 
     class Meta:
+        verbose_name = "deadline-item"
+        verbose_name_plural = "deadline-items"
         ordering = ["index"]
         constraints = [
             models.UniqueConstraint(

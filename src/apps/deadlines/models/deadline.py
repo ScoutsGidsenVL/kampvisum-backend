@@ -33,6 +33,8 @@ class Deadline(Describable, Explainable, Indexable, Translatable, AuditedBaseMod
     camp_types = models.ManyToManyField(CampType, related_name="deadlines")
 
     class Meta:
+        verbose_name = "deadline"
+        verbose_name_plural = "deadlines"
         ordering = [
             "index",
             "due_date__date_year",

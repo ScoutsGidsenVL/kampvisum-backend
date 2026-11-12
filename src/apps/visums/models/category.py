@@ -37,6 +37,8 @@ class Category(Describable, Explainable, Indexable, Translatable, ArchiveableAbs
     )
 
     class Meta:
+        verbose_name = "categorie"
+        verbose_name_plural = "categorieën"
         ordering = ["index"]
         constraints = [models.UniqueConstraint(fields=["name", "camp_year"], name="unique_category_name_and_camp_year")]
 

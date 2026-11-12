@@ -43,6 +43,8 @@ class DefaultScoutsSectionName(AbstractBaseModel):
     hidden = models.BooleanField("verborgen", default=False)
 
     class Meta:
+        verbose_name = "standaard taknaam"
+        verbose_name_plural = "standaard taknamen"
         constraints = [
             models.UniqueConstraint(
                 fields=["group_type", "name", "gender", "age_group"],
