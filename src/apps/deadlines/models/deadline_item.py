@@ -57,16 +57,19 @@ class DeadlineItem(Indexable, AbstractBaseModel):
                 fields=["deadline", "deadline_item_type", "item_flag"],
                 condition=(Q(item_sub_category=None) & Q(item_check=None)),
                 name="unique_deadline_type_and_flag_if_null_sub_category_and_null_check",
+                violation_error_message="Deze deadline bevat deze vlag al.",
             ),
             models.UniqueConstraint(
                 fields=["deadline", "deadline_item_type", "item_sub_category"],
                 condition=(Q(item_flag=None) & Q(item_check=None)),
                 name="unique_deadline_type_and_sub_category_if_null_flag_and_null_check",
+                violation_error_message="Deze deadline bevat deze subcategorie al.",
             ),
             models.UniqueConstraint(
                 fields=["deadline", "deadline_item_type", "item_check"],
                 condition=(Q(item_flag=None) & Q(item_sub_category=None)),
                 name="unique_deadline_type_and_check_if_null_flag_and_null_sub_category",
+                violation_error_message="Deze deadline bevat deze vraag al.",
             ),
         ]
 
