@@ -26,8 +26,8 @@ class DeadlineDateInline(CampYearLockMixin, admin.TabularInline):
 class DeadlineAdmin(SingleLineTextFieldsMixin, CampYearScopedAdminMixin, CampYearLockMixin, admin.ModelAdmin):
     single_line_fields = ("label", "description")
 
-    list_display = ("name", "camp_year", "label")
-    search_fields = ("name",)
+    list_display = ("label", "name", "camp_year")
+    search_fields = ("label", "name")
     fields = ("name", "camp_year", "label", "description", "explanation")
     readonly_fields = ("name", "camp_year")
     inlines = [DeadlineDateInline]

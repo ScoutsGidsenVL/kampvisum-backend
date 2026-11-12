@@ -50,9 +50,9 @@ class CategoryAdmin(
     camp_year_lookup = "camp_year"
     single_line_fields = ("label", "description")
 
-    list_display = ("name", "camp_year", "label", "is_archived")
+    list_display = ("label", "name", "camp_year", "is_archived")
     extra_list_filter = (ArchivedFilter,)
-    search_fields = ("name",)
+    search_fields = ("label", "name")
     fields = ("name", "camp_year", "label", "description", "explanation")
     readonly_fields = ("name", "camp_year")
 
@@ -69,9 +69,9 @@ class SubCategoryAdmin(
     camp_year_lookup = "category__camp_year"
     single_line_fields = ("label", "description")
 
-    list_display = ("name", "category", "label", "is_archived")
+    list_display = ("label", "name", "category", "is_archived")
     extra_list_filter = (ArchivedFilter,)
-    search_fields = ("name",)
+    search_fields = ("label", "name")
     fields = ("name", "category", "label", "description", "explanation", "link")
     readonly_fields = ("name", "category")
 
@@ -86,9 +86,9 @@ class CheckAdmin(
     camp_year_lookup = "sub_category__category__camp_year"
     single_line_fields = ("label",)
 
-    list_display = ("name", "sub_category", "check_type", "label", "is_archived")
+    list_display = ("label", "name", "sub_category", "check_type", "is_archived")
     extra_list_filter = (ArchivedFilter,)
-    search_fields = ("name",)
+    search_fields = ("label", "name")
     fields = ("name", "sub_category", "check_type", "label", "explanation", "link")
     readonly_fields = ("name", "sub_category", "check_type")
 
