@@ -47,6 +47,8 @@ class Check(
     camp_types = models.ManyToManyField(CampType)
 
     class Meta:
+        verbose_name = "vraag"
+        verbose_name_plural = "vragen"
         ordering = ["name"]
         unique_together = ("name", "sub_category")
 

@@ -28,6 +28,8 @@ class CampYear(AuditedBaseModel):
     end_date = models.DateField("einddatum")
 
     class Meta:
+        verbose_name = "kampjaar"
+        verbose_name_plural = "kampjaren"
         ordering = ["year"]
         indexes = [models.Index(fields=["year"], name="year_idx")]
         constraints = [models.UniqueConstraint(fields=["year"], name="unique_year")]

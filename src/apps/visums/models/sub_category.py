@@ -42,6 +42,8 @@ class SubCategory(
     camp_types = models.ManyToManyField(CampType)
 
     class Meta:
+        verbose_name = "subcategorie"
+        verbose_name_plural = "subcategorieën"
         ordering = ["name"]
         unique_together = ("name", "category")
 

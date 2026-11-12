@@ -29,6 +29,8 @@ class DeadlineDate(AbstractBaseModel):
     calculated_date = DatetypeAwareDateField("berekende datum")
 
     class Meta:
+        verbose_name = "datum"
+        verbose_name_plural = "datum"
         ordering = ["date_year", "date_month", "date_day"]
         constraints = [models.UniqueConstraint(fields=["deadline"], name="unique_deadline")]
 
