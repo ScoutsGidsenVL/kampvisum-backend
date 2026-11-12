@@ -6,11 +6,13 @@ from scouts_kampvisum_api.admin import (
     content_admin_site,
     CampYearLockMixin,
     CampYearScopedAdminMixin,
+    HelpTextsMixin,
+    NOT_SHOWN,
     SingleLineTextFieldsMixin,
 )
 
 
-class DeadlineDateInline(CampYearLockMixin, admin.TabularInline):
+class DeadlineDateInline(HelpTextsMixin, CampYearLockMixin, admin.TabularInline):
     # TabularInline rather than StackedInline: a stacked inline shows a
     # "{verbose_name}: {str(instance)}" header per form, and DeadlineDate has no
     # meaningful __str__, giving a raw "DeadlineDate object (<uuid>)" label. A tabular
@@ -20,11 +22,21 @@ class DeadlineDateInline(CampYearLockMixin, admin.TabularInline):
     max_num = 1
     fields = ("date_day", "date_month", "date_year", "calculated_date")
     readonly_fields = ("calculated_date",)
+    help_texts = {
+        "date_year": "Leeg: de datum hoort bij het kampjaar. Ingevuld: een vaste datum, die bij klonen meeschuift.",
+    }
 
 
 @admin.register(Deadline, site=content_admin_site)
-class DeadlineAdmin(SingleLineTextFieldsMixin, CampYearScopedAdminMixin, CampYearLockMixin, admin.ModelAdmin):
+class DeadlineAdmin(
+    HelpTextsMixin, SingleLineTextFieldsMixin, CampYearScopedAdminMixin, CampYearLockMixin, admin.ModelAdmin
+):
     single_line_fields = ("label", "description")
+    help_texts = {
+        "label": "Titel van de deadline in het overzicht.",
+        "description": "Tekst in het detailpaneel van de deadline.",
+        "explanation": NOT_SHOWN,
+    }
 
     list_display = ("label", "name", "camp_year")
     search_fields = ("label", "name")

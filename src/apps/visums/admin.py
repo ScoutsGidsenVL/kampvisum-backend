@@ -9,6 +9,8 @@ from scouts_kampvisum_api.admin import (
     CampYearLockMixin,
     CampYearScopedAdminMixin,
     DefaultFalseBooleanFilter,
+    HelpTextsMixin,
+    NOT_SHOWN,
     SingleLineTextFieldsMixin,
 )
 
@@ -45,10 +47,20 @@ class ArchiveActionsMixin:
 
 @admin.register(Category, site=content_admin_site)
 class CategoryAdmin(
-    SingleLineTextFieldsMixin, CampYearScopedAdminMixin, CampYearLockMixin, ArchiveActionsMixin, admin.ModelAdmin
+    HelpTextsMixin,
+    SingleLineTextFieldsMixin,
+    CampYearScopedAdminMixin,
+    CampYearLockMixin,
+    ArchiveActionsMixin,
+    admin.ModelAdmin,
 ):
     camp_year_lookup = "camp_year"
     single_line_fields = ("label", "description")
+    help_texts = {
+        "label": "Titel van de categorie, in het menu en bovenaan de pagina.",
+        "description": "Tekst in de infobalk van de categoriepagina.",
+        "explanation": NOT_SHOWN,
+    }
 
     list_display = ("label", "name", "camp_year", "is_archived")
     extra_list_filter = (ArchivedFilter,)
@@ -64,10 +76,21 @@ class CategoryAdmin(
 
 @admin.register(SubCategory, site=content_admin_site)
 class SubCategoryAdmin(
-    SingleLineTextFieldsMixin, CampYearScopedAdminMixin, CampYearLockMixin, ArchiveActionsMixin, admin.ModelAdmin
+    HelpTextsMixin,
+    SingleLineTextFieldsMixin,
+    CampYearScopedAdminMixin,
+    CampYearLockMixin,
+    ArchiveActionsMixin,
+    admin.ModelAdmin,
 ):
     camp_year_lookup = "category__camp_year"
     single_line_fields = ("label", "description")
+    help_texts = {
+        "label": "Titel van de subcategorie op de categoriepagina.",
+        "description": NOT_SHOWN,
+        "explanation": "Uitleg achter het info-icoon naast de titel.",
+        "link": NOT_SHOWN,
+    }
 
     list_display = ("label", "name", "category", "is_archived")
     extra_list_filter = (ArchivedFilter,)
@@ -81,10 +104,20 @@ class SubCategoryAdmin(
 
 @admin.register(Check, site=content_admin_site)
 class CheckAdmin(
-    SingleLineTextFieldsMixin, CampYearScopedAdminMixin, CampYearLockMixin, ArchiveActionsMixin, admin.ModelAdmin
+    HelpTextsMixin,
+    SingleLineTextFieldsMixin,
+    CampYearScopedAdminMixin,
+    CampYearLockMixin,
+    ArchiveActionsMixin,
+    admin.ModelAdmin,
 ):
     camp_year_lookup = "sub_category__category__camp_year"
     single_line_fields = ("label",)
+    help_texts = {
+        "label": "De vraag zoals de groep ze ziet.",
+        "explanation": "Uitleg achter het info-icoon bij de vraag.",
+        "link": NOT_SHOWN,
+    }
 
     list_display = ("label", "name", "sub_category", "check_type", "is_archived")
     extra_list_filter = (ArchivedFilter,)

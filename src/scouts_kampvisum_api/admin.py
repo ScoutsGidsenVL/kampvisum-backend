@@ -96,6 +96,21 @@ class SingleLineTextFieldsMixin:
         return super().formfield_for_dbfield(db_field, request, **kwargs)
 
 
+NOT_SHOWN = "Wordt momenteel niet getoond in het kampvisum."
+
+
+class HelpTextsMixin:
+    """Help texts in the admin form only, so the models and their migrations stay unchanged."""
+
+    help_texts = {}
+
+    def get_form(self, request, obj=None, **kwargs):
+        return super().get_form(request, obj, help_texts=self.help_texts, **kwargs)
+
+    def get_formset(self, request, obj=None, **kwargs):
+        return super().get_formset(request, obj, help_texts=self.help_texts, **kwargs)
+
+
 class CurrentCampYearFilter(admin.RelatedFieldListFilter):
     """
     Behaves exactly like Django's own RelatedFieldListFilter for a camp-year FK (or
