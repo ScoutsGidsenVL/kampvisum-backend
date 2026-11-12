@@ -1,8 +1,11 @@
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.contrib.admin.utils import unquote
 from django.contrib.admin.widgets import AdminTextInputWidget
 from django.core.exceptions import ValidationError
 
 from apps.camps.services import CampYearService
+from apps.deadlines.models import Deadline, LinkedDeadline
+from apps.visums.models import Category, Check, LinkedCategory, LinkedCheck, LinkedSubCategory, SubCategory
 
 from scouts_auth.scouts.services import ScoutsPermissionService
 
@@ -201,6 +204,24 @@ class CampYearScopedAdminMixin:
             return None
 
 
+# The visums that show a template item: those with a link to it that is not archived (the serializers
+# skip an archived link). Linked deadlines cannot be archived.
+VISUMS_SHOWING = {
+    Category: lambda obj: LinkedCategory.objects.filter(parent=obj, is_archived=False).values("category_set__visum"),
+    SubCategory: lambda obj: LinkedSubCategory.objects.filter(parent=obj, is_archived=False).values(
+        "category__category_set__visum"
+    ),
+    Check: lambda obj: LinkedCheck.objects.filter(parent=obj, is_archived=False).values(
+        "sub_category__category__category_set__visum"
+    ),
+    Deadline: lambda obj: LinkedDeadline.objects.filter(parent=obj).values("visum"),
+}
+
+
+def count_visums_showing(obj) -> int:
+    return VISUMS_SHOWING[type(obj)](obj).distinct().count()
+
+
 class CampYearLockMixin:
     """
     Makes the content of a past camp year read-only, except for a superuser: visums read
@@ -210,13 +231,16 @@ class CampYearLockMixin:
 
     camp_year_lookup = "camp_year"
 
-    def is_year_locked(self, request, obj) -> bool:
-        if request.user.is_superuser:
-            return False
+    def get_camp_year(self, obj):
         camp_year = obj
         for attribute in self.camp_year_lookup.split("__"):
             camp_year = getattr(camp_year, attribute)
-        return CampYearService().is_past(camp_year)
+        return camp_year
+
+    def is_year_locked(self, request, obj) -> bool:
+        if request.user.is_superuser:
+            return False
+        return CampYearService().is_past(self.get_camp_year(obj))
 
     def includes_locked_year(self, request, queryset) -> bool:
         current_year = CampYearService().get_current_camp_year()
@@ -228,3 +252,28 @@ class CampYearLockMixin:
         if obj is not None and self.is_year_locked(request, obj):
             return False
         return super().has_change_permission(request, obj)
+
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        obj = self.get_object(request, unquote(object_id))
+        if request.method == "GET" and obj is not None and CampYearService().is_past(self.get_camp_year(obj)):
+            if request.user.is_superuser:
+                message = (
+                    "Dit kampjaar is afgesloten. Als superuser kun je het toch wijzigen; een wijziging is meteen"
+                    " zichtbaar in de visums van dat jaar."
+                )
+            else:
+                message = "Dit kampjaar is afgesloten en kan niet meer gewijzigd worden."
+            self.message_user(request, message, level=messages.WARNING)
+        return super().change_view(request, object_id, form_url, extra_context)
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if not change:
+            return
+        visum_count = count_visums_showing(obj)
+        if visum_count:
+            visums = "visum" if visum_count == 1 else "visums"
+            self.message_user(
+                request,
+                f"Deze wijziging is meteen zichtbaar in {visum_count} {visums} van {self.get_camp_year(obj).year}.",
+            )
