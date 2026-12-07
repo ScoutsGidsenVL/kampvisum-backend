@@ -22,6 +22,7 @@ class InuitsParticipantSerializer(serializers.ModelSerializer):
     class Meta:
         model = InuitsParticipant
         exclude = ["group_number"]
+        validators = []
 
     def to_internal_value(self, data: dict) -> dict:
         # logger.debug("PARTICIPANT SERIALIZER TO INTERNAL VALUE: %s", data)
