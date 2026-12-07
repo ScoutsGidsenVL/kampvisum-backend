@@ -22,6 +22,7 @@ class ScoutsSectionSerializer(serializers.ModelSerializer):
     class Meta:
         model = ScoutsSection
         fields = "__all__"
+        validators = []
 
     def run_validation(self, data=serializers.empty):
         """
