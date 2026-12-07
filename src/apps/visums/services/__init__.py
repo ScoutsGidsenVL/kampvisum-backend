@@ -12,3 +12,4 @@ from .visum_engagement_service import CampVisumEngagementService
 from .visum_service import CampVisumService
 from .visum_approval_service import CampVisumApprovalService
 from .template_archive_service import TemplateArchiveService  # noqa: F401
+from .template_name_service import TemplateNameService  # noqa: F401
