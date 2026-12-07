@@ -1,7 +1,9 @@
 import datetime
 
 from apps.camps.models import CampYear
+from apps.visums.models import CampVisum
 
+from scouts_auth.groupadmin.settings import GroupAdminSettings
 from scouts_auth.scouts.util import ScoutsTemporalDetails
 
 
@@ -50,6 +52,13 @@ class CampYearService:
     def is_past(self, camp_year: CampYear) -> bool:
         current_year = self.get_current_camp_year()
         return current_year is not None and camp_year.year < current_year.year
+
+    def _get_real_visums(self):
+        """Visums of test groups (KNOWN_TEST_GROUPS) do not lock a year's structure."""
+        return CampVisum.objects.exclude(group__in=GroupAdminSettings.get_test_groups())
+
+    def has_visums(self, camp_year: CampYear) -> bool:
+        return self._get_real_visums().filter(year=camp_year).exists()
 
     def get_or_create_current_camp_year(self) -> CampYear:
         return self.get_or_create_year(None, date=datetime.datetime.today())

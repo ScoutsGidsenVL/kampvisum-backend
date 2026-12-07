@@ -226,10 +226,14 @@ class CampYearLockMixin:
     """
     Makes the content of a past camp year read-only, except for a superuser: visums read
     their texts from the template, so an edit shows up at once in every visum of that year.
+    The structural_fields are also read-only, for everyone, once the year has visums: an
+    existing visum stores its checks and their state, so a change there would leave it
+    inconsistent.
     camp_year_lookup leads from the object to its camp year; an inline receives its parent.
     """
 
     camp_year_lookup = "camp_year"
+    structural_fields = ()
 
     def get_camp_year(self, obj):
         camp_year = obj
@@ -241,6 +245,15 @@ class CampYearLockMixin:
         if request.user.is_superuser:
             return False
         return CampYearService().is_past(self.get_camp_year(obj))
+
+    def is_structure_locked(self, obj) -> bool:
+        return obj is not None and CampYearService().has_visums(self.get_camp_year(obj))
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly_fields = super().get_readonly_fields(request, obj)
+        if self.is_structure_locked(obj):
+            return (*readonly_fields, *self.structural_fields)
+        return readonly_fields
 
     def includes_locked_year(self, request, queryset) -> bool:
         current_year = CampYearService().get_current_camp_year()
@@ -264,6 +277,13 @@ class CampYearLockMixin:
             else:
                 message = "Dit kampjaar is afgesloten en kan niet meer gewijzigd worden."
             self.message_user(request, message, level=messages.WARNING)
+        elif request.method == "GET" and self.is_structure_locked(obj):
+            self.message_user(
+                request,
+                "Dit kampjaar heeft al visums, dus de opbouw ligt vast: kamptypes, verplicht en deadline-items."
+                " Teksten en volgorde kun je nog aanpassen.",
+                level=messages.WARNING,
+            )
         return super().change_view(request, object_id, form_url, extra_context)
 
     def save_model(self, request, obj, form, change):

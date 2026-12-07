@@ -28,7 +28,7 @@ class Category(Describable, Explainable, Indexable, Translatable, ArchiveableAbs
     camp_year = models.ForeignKey(
         CampYear, on_delete=models.CASCADE, related_name="categories", verbose_name="kampjaar"
     )
-    camp_types = models.ManyToManyField(CampType)
+    camp_types = models.ManyToManyField(CampType, verbose_name="kamptypes")
     # Indicates the hierarchical source and thereby specifies precedence.
     priority = models.ForeignKey(
         CategoryPriority,
