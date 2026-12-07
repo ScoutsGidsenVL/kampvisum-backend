@@ -133,6 +133,10 @@ role_content_admin:
   - deadlines.change_deadline
   - deadlines.view_deadlinedate
   - deadlines.change_deadlinedate
+  - deadlines.view_deadlineitem
+  - deadlines.add_deadlineitem
+  - deadlines.change_deadlineitem
+  - deadlines.delete_deadlineitem
   - groups.view_scoutsgrouptype
   - groups.change_scoutsgrouptype
   - groups.view_defaultscoutssectionname

@@ -34,18 +34,21 @@ class DeadlineItem(Indexable, AbstractBaseModel):
         related_name="deadline_item",
         null=True,
         blank=True,
+        verbose_name="vlag",
     )
     item_sub_category = models.ForeignKey(
         SubCategory,
         on_delete=models.CASCADE,
         null=True,
         blank=True,
+        verbose_name="subcategorie",
     )
     item_check = models.ForeignKey(
         Check,
         on_delete=models.CASCADE,
         null=True,
         blank=True,
+        verbose_name="vraag",
     )
 
     class Meta:
