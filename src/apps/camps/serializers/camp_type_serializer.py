@@ -15,6 +15,7 @@ class CampTypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = CampType
         fields = "__all__"
+        extra_kwargs = {"camp_type": {"validators": []}}
 
     def to_internal_value(self, data: dict) -> dict:
         # logger.trace("CAMP TYPE SERIALIZER TO INTERNAL VALUE: %s", data)
