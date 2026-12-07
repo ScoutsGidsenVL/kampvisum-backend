@@ -39,7 +39,7 @@ class SubCategory(
         verbose_name="categorie",
     )
     name = RequiredCharField("naam", max_length=128)
-    camp_types = models.ManyToManyField(CampType)
+    camp_types = models.ManyToManyField(CampType, verbose_name="kamptypes")
 
     class Meta:
         verbose_name = "subcategorie"
