@@ -105,4 +105,23 @@ class CheckType(Describable, AbstractBaseModel):
         return self.check_type == CheckTypeEnum.SELECT_CHECK
 
     def __str__(self):
-        return "OBJECT CheckType: check_type({})".format(self.check_type)
+        # Shown in the admin; CheckTypeEnum's labels are API endpoint names.
+        dutch_names = {
+            CheckTypeEnum.SIMPLE_CHECK: "Ja/nee",
+            CheckTypeEnum.DATE_CHECK: "Datum",
+            CheckTypeEnum.DURATION_CHECK: "Periode",
+            CheckTypeEnum.LOCATION_CHECK: "Locatie",
+            CheckTypeEnum.CAMP_LOCATION_CHECK: "Kampplaats",
+            CheckTypeEnum.MEMBER_CHECK: "Leden",
+            CheckTypeEnum.PARTICIPANT_CHECK: "Deelnemers",
+            CheckTypeEnum.PARTICIPANT_MEMBER_CHECK: "Leden",
+            CheckTypeEnum.PARTICIPANT_COOK_CHECK: "Koks",
+            CheckTypeEnum.PARTICIPANT_LEADER_CHECK: "Leiding",
+            CheckTypeEnum.PARTICIPANT_RESPONSIBLE_CHECK: "Verantwoordelijken",
+            CheckTypeEnum.PARTICIPANT_ADULT_CHECK: "Volwassenen",
+            CheckTypeEnum.COMMENT_CHECK: "Opmerking",
+            CheckTypeEnum.FILE_UPLOAD_CHECK: "Bestandsupload",
+            CheckTypeEnum.NUMBER_CHECK: "Getal",
+            CheckTypeEnum.SELECT_CHECK: "Keuzelijst",
+        }
+        return dutch_names.get(self.check_type, self.check_type)

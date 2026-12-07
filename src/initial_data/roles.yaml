@@ -124,8 +124,10 @@ role_content_admin:
   - visums.view_category
   - visums.change_category
   - visums.view_subcategory
+  - visums.add_subcategory
   - visums.change_subcategory
   - visums.view_check
+  - visums.add_check
   - visums.change_check
   - deadlines.view_deadline
   - deadlines.change_deadline

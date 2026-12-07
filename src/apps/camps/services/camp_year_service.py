@@ -60,6 +60,15 @@ class CampYearService:
     def has_visums(self, camp_year: CampYear) -> bool:
         return self._get_real_visums().filter(year=camp_year).exists()
 
+    def get_open_camp_years(self):
+        """The current and later camp years without visums: the only years whose structure may change."""
+        current_year = self.get_current_camp_year()
+        if current_year is None:
+            return CampYear.objects.none()
+        return CampYear.objects.filter(year__gte=current_year.year).exclude(
+            id__in=self._get_real_visums().values("year")
+        )
+
     def get_or_create_current_camp_year(self) -> CampYear:
         return self.get_or_create_year(None, date=datetime.datetime.today())
 
