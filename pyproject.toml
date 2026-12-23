@@ -15,7 +15,7 @@ name = "kampvisum-backend"
 version = "1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "boto3>=1.44.17",
+    "boto3>=1.45.3",
     "cffi>=1.16.0",
     "django>=5.2,<6.0",
     "django-anymail[sendinblue]>=15.3",
@@ -37,7 +37,7 @@ dependencies = [
     "psycopg2-binary>=2.9.13",
     "pyjwt>=2.8.0",
     "PyYAML>=6.0.1",
-    "urllib3>=2.8.0",
+    "urllib3>=2.8.1",
 ]
 
 [dependency-groups]
@@ -46,8 +46,8 @@ dev = [
     "pytest>=9.2.0",
     "pytest-django>=4.14.0",
     "pytest-mock>=3.17.0",
-    "black>=24.4.2",
-    "ruff>=0.17.6",
+    "black>=26.12.0",
+    "ruff>=0.17.8",
 ]
 
 [tool.uv]
